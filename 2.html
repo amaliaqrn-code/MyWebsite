@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <title>Happy Birthday, Aliya Hasanah 🎉</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      overflow: hidden;
+    }
+
+    .card {
+      background: rgba(255,255,255,0.9);
+      border-radius: 18px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+      padding: 30px 40px;
+      max-width: 650px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 2.5rem;
+      color: #ff6b6b;
+      text-shadow: 0 0 10px #fff, 0 0 20px #ff6b6b, 0 0 30px #ff3b3b;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 5px #fff, 0 0 10px #ff6b6b, 0 0 20px #ff3b3b; }
+      to   { text-shadow: 0 0 10px #fff, 0 0 20px #ff8c8c, 0 0 30px #ff3b3b; }
+    }
+
+    p {
+      margin: 0;
+      color: #333;
+      font-size: 1.2rem;
+      line-height: 1.6;
+    }
+
+    /* Balon animasi */
+    .balloon {
+      position: absolute;
+      bottom: -150px;
+      width: 60px;
+      height: 80px;
+      border-radius: 50%;
+      opacity: 0.85;
+      animation: floatUp 10s linear forwards;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      left: 50%;
+      width: 2px;
+      height: 40px;
+      background: #555;
+      transform: translateX(-50%);
+    }
+
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>🎉 Happy Birthday, Aliya Hasanah! 🎂</h1>
+    <p>Semoga hari ini penuh kebahagiaan,  
+       doa yang baik, dan kejutan indah ✨</p>
+  </div>
+
+  <script>
+    const colors = ["#ff6b6b","#ffca3a","#8ac926","#1982c4","#6a4c93"];
+
+    function spawnBalloon() {
+      const b = document.createElement("div");
+      b.className = "balloon";
+      b.style.left = Math.random() * window.innerWidth + "px";
+      b.style.background = colors[Math.floor(Math.random()*colors.length)];
+      b.style.animationDuration = (6 + Math.random()*5) + "s";
+      document.body.appendChild(b);
+      setTimeout(()=>b.remove(), 11000);
+    }
+
+    // otomatis keluar balon tiap 500ms
+    setInterval(spawnBalloon, 500);
+  </script>
+</body>
+</html>

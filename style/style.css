@@ -1,0 +1,233 @@
+@import url('https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+
+:root {
+    --primarytextcolor: #100909; 
+    --secondarytextcolor: #36383a;
+    --bordercolor: #e0e0e0;
+    --linecolor: #1a1212;
+    --primarybackgroundcolor: #fff;
+    --secondarybackgroundcolor: #fbfbfb;
+    --thirdbackgroundcolor: #f5f5f5;
+    --primaryiconcolor: #7e74f1;
+    --primaryiconcolorhover: #5d51e8;
+    --sectionpadding: 6rem;
+    --itemborderradius: 0.7rem;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Roboto", sans-serif;
+    background-color: var(--primarybackgroundcolor);
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--primarytextcolor);
+}
+
+p {
+   font-size: 1rem;
+   line-height: 1.9rem;
+}
+
+p, span, label, input, textarea, li {
+    color: var(--secondarytextcolor);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primaryiconcolor);
+    transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+    color: var(--primaryiconcolorhover);
+}
+
+.main-container {
+    width: 120px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+@media screen and (max-width: 1200px) {
+    .main-container {
+        width: 100%;
+       
+    }
+}
+
+/* Buttons */
+.btn {
+    padding: 1rem 1.5rem;
+    background: white;
+    color: white;
+    border: none;
+    border-radius: var(--itemborderradius);
+    cursor: pointer;
+    transition: all .2s ease-in-out;
+}
+
+.btn:hover {
+   box-shadow: rgba(0, 0, 0, 0.04) 0px 3px 5px;
+   background: var(--primaryiconcolorhover);
+}
+
+/* Titles */
+.section-title {
+    margin: 1rem 0 4rem;
+    font-size: 2rem;
+    color: var(--primaryiconcolor);
+}
+.pre-title {
+    text-transform: uppercase;
+    letter-spacing: 0.5rem;
+    color: var(--secondarytextcolor);
+    position: relative;
+    padding-left: 40px;
+    width: fit-content;
+    font-weight: 400;
+    font-size: 0.9rem;
+}
+
+
+
+.pre-title::before {
+    content: "";
+    width: 30px;
+    height: 1px;
+    background-color: var(--primaryiconcolor);
+    position: absolute;
+    display: block;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+/* layout */
+
+.grid-3 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 3rem;
+}
+
+/* logo and nagavition menu */
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 2rem 0;
+}
+
+.nav ul {
+    display: flex;
+    list-style: none;
+    gap: 3rem;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 2rem;
+}
+
+.logo a {
+    color: var(--primaryiconcolor);
+}
+
+nav ul li {
+    display: flex;
+    align-items: center;
+}
+
+nav ul li a {
+    font-size: 1.1rem;
+    font-weight: 500;
+    align-items: center;
+    color: var(--primarytextcolor);
+}
+
+nav ul li a:hover {
+    color: var(--primaryiconcolorhover);
+}
+
+/* burger */
+
+.burger div {
+    width: 25px;
+    height: 2px;
+    background-color: var(--primaryiconcolor);
+    margin: 7px 0;
+    transition: all .3s;
+    z-index: 99;
+}
+
+.burger {
+    display: none;
+    z-index: 99;
+    position: relative;
+    margin-left: 2rem;
+}
+
+/* hero section */
+#hero .main-container {
+    min-height: 720px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 2rem;
+    background-color: var(--primarybackgroundcolor);
+    border-radius: var(--itemborderradius);
+    padding: 2rem;
+    overflow: visible;
+}
+
+#hero .hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+}
+
+
+.hero-name {
+    font-size: 3rem;
+    font-weight: 700;
+    margin: 0.5rem 0 1rem;
+}
+
+.hero-name span {
+    color: var(--primaryiconcolor);
+}
+
+.hero-right {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-right img {
+    width: 90%;
+    max-width: 500px;
+    height: auto;
+}
+
+/* Services Section */
+
+#services {
+    background-color: var(--secondarybackgroundcolor);
+    padding: var(--sectionpadding);
+}
+
+.services .pre-title {
+    margin: 0 auto;
+}
+
+.section-title {
+    text-align: center;
+}
